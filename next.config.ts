@@ -3,7 +3,6 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   experimental: {
     inlineCss: true,
-    optimizePackageImports: ["framer-motion"],
   },
   compiler: {
     removeConsole: {
@@ -15,17 +14,16 @@ const nextConfig: NextConfig = {
   turbopack: {},
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      { protocol: "https", hostname: "lh3.googleusercontent.com" },
-      { protocol: "https", hostname: "i0.wp.com" },
-      { protocol: "https", hostname: "media.vandal.net" },
-      { protocol: "https", hostname: "fotografias-neox.atresmedia.com" },
-      { protocol: "https", hostname: "www.televisa.com" },
-      { protocol: "https", hostname: "www.motorcyclenews.com" },
-      { protocol: "https", hostname: "soymotero.net" },
-      { protocol: "https", hostname: "motoriwata.com" },
-      { protocol: "https", hostname: "static.wixstatic.com" },
-    ],
+  },
+  // The site is a single page now; keep old links working by sending them to
+  // the matching section.
+  async redirects() {
+    return [
+      { source: "/projects", destination: "/#projects", permanent: false },
+      { source: "/hobbies", destination: "/#projects", permanent: false },
+      { source: "/work-cv", destination: "/#work", permanent: false },
+      { source: "/contact", destination: "/#contact", permanent: false },
+    ];
   },
 };
 

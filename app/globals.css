@@ -30,6 +30,9 @@
   --color-lavender-dust: #b298dc;
   --color-muted-violet: #6d597a;
   --color-terminal-green: #39ff14;
+  /* Arcade accents: "player 1" yellow and "hit" magenta-red */
+  --color-arcade-yellow: #ffe600;
+  --color-arcade-red: #ff2e63;
 
   --color-primary: #e3fdff;
   --color-primary-fixed: #6ff6ff;
@@ -108,19 +111,19 @@
   --text-headline-md--font-weight: 600;
 
   --text-headline-lg: 48px;
-  --text-headline-lg--line-height: 1.2;
-  --text-headline-lg--letter-spacing: -0.02em;
-  --text-headline-lg--font-weight: 700;
+  --text-headline-lg--line-height: 1.15;
+  --text-headline-lg--letter-spacing: 0.01em;
+  --text-headline-lg--font-weight: 400;
 
   --text-headline-xl: 80px;
-  --text-headline-xl--line-height: 1.1;
-  --text-headline-xl--letter-spacing: -0.04em;
-  --text-headline-xl--font-weight: 800;
+  --text-headline-xl--line-height: 1.05;
+  --text-headline-xl--letter-spacing: 0.01em;
+  --text-headline-xl--font-weight: 400;
 
-  --text-label-caps: 12px;
-  --text-label-caps--line-height: 1;
-  --text-label-caps--letter-spacing: 0.2em;
-  --text-label-caps--font-weight: 700;
+  --text-label-caps: 10px; /* pixel font is very wide */
+  --text-label-caps--line-height: 1.4;
+  --text-label-caps--letter-spacing: 0.08em;
+  --text-label-caps--font-weight: 400;
 
   --text-mono-ui: 14px;
   --text-mono-ui--line-height: 1.5;
@@ -130,18 +133,28 @@
 
 /*
   Font-family utilities that the original design referenced
-  (font-headline-xl, font-mono-ui, etc). They all resolve to Sora.
+  (font-headline-xl, font-mono-ui, etc). Arcade roles:
+  - headlines  -> Russo One (fighting-game titles)
+  - label-caps -> Press Start 2P (HUD / arcade labels)
+  - the rest   -> Sora (readable body and UI text)
 */
 @layer utilities {
   .font-body-lg,
   .font-body-md,
+  .font-mono-ui {
+    font-family: var(--font-sora), "Sora", system-ui, sans-serif;
+  }
   .font-headline-lg,
   .font-headline-lg-mobile,
   .font-headline-md,
-  .font-headline-xl,
+  .font-headline-xl {
+    font-family: var(--font-display), "Russo One", Impact, system-ui, sans-serif;
+    text-transform: uppercase;
+  }
   .font-label-caps,
-  .font-mono-ui {
-    font-family: var(--font-sora), "Sora", system-ui, sans-serif;
+  .font-pixel {
+    font-family: var(--font-pixel), "Press Start 2P", ui-monospace, monospace;
+    text-transform: uppercase;
   }
 }
 
@@ -202,7 +215,16 @@ body {
   clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
 }
 
-/* Blinking terminal cursor */
+
+/*
+  ============================================================
+  ARCADE / ANIME LAYER
+  Everything below is plain CSS (no JS animation library) so it
+  paints from the first frame and stays cheap on phones.
+  ============================================================
+*/
+
+/* Blinking cursor / "PRESS START" style blink */
 .terminal-cursor {
   display: inline-block;
   width: 8px;
@@ -211,6 +233,9 @@ body {
   animation: blink 1s step-end infinite;
   vertical-align: middle;
   margin-left: 4px;
+}
+.blink {
+  animation: blink 1s step-end infinite;
 }
 @keyframes blink {
   0%,
@@ -222,11 +247,112 @@ body {
   }
 }
 
+/* Fighting-game title: slanted, hard offset shadow */
+.title-arcade {
+  display: inline-block;
+  transform: skewX(-6deg);
+  text-shadow:
+    3px 3px 0 var(--color-arcade-red),
+    6px 6px 0 rgba(0, 0, 0, 0.65);
+}
+.title-arcade-cyan {
+  text-shadow:
+    3px 3px 0 var(--color-muted-violet),
+    6px 6px 0 rgba(0, 0, 0, 0.65);
+}
+
+/* Pixel frame: crisp border + hard shadow, colour set with --frame */
+.pixel-frame {
+  --frame: var(--color-electric-cyan);
+  border: 2px solid var(--frame);
+  box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.75);
+}
+
+/* Anime halftone dots and speed lines (decorative overlays) */
+.halftone {
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.16) 1px,
+    transparent 1.6px
+  );
+  background-size: 7px 7px;
+}
+.speed-lines {
+  background: repeating-conic-gradient(
+    from 0deg at 80% 40%,
+    rgba(0, 243, 255, 0.07) 0deg 2deg,
+    transparent 2deg 9deg
+  );
+  mask-image: radial-gradient(ellipse at 80% 40%, transparent 8%, #000 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 80% 40%, transparent 8%, #000 70%);
+}
+
+/* Character-select tile: corner brackets lock on at hover / focus */
+.player-tile {
+  position: relative;
+}
+.player-tile::before,
+.player-tile::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  opacity: 0;
+  transition: opacity 0.15s steps(2);
+  pointer-events: none;
+  z-index: 3;
+}
+.player-tile::before {
+  top: 6px;
+  left: 6px;
+  border-top: 3px solid var(--color-arcade-yellow);
+  border-left: 3px solid var(--color-arcade-yellow);
+}
+.player-tile::after {
+  right: 6px;
+  bottom: 6px;
+  border-right: 3px solid var(--color-arcade-yellow);
+  border-bottom: 3px solid var(--color-arcade-yellow);
+}
+.player-tile:hover::before,
+.player-tile:hover::after,
+.player-tile:focus-within::before,
+.player-tile:focus-within::after {
+  opacity: 1;
+  animation: blink 0.8s step-end infinite;
+}
+
+/* Entrance animations: CSS keyframes, run from the first paint */
+.arcade-in {
+  animation: arcade-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes arcade-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.nav-drop {
+  animation: nav-drop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes nav-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 /*
-  Mobile bottom-nav entrance. Pure CSS so the nav is painted from the first
-  frame instead of waiting for framer-motion to hydrate. Animates `transform`
-  only, which doesn't clash with Tailwind v4's `translate` property used by
-  -translate-x-1/2 for centering.
+  Mobile bottom-nav entrance. Animates `transform` only, which doesn't clash
+  with Tailwind v4's `translate` used by -translate-x-1/2 for centering.
 */
 .nav-rise {
   animation: nav-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
@@ -241,16 +367,81 @@ body {
     transform: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .nav-rise {
-    animation: none;
+.toast-in {
+  animation: toast-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.label-swap {
+  animation: label-swap 0.2s ease-out both;
+}
+@keyframes label-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
+/* Scroll reveal (see components/reveal.tsx): only hides what is off-screen */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--d, 0s);
+}
+.reveal-hidden.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
 /*
-  Home loader failsafe: if JavaScript never runs (blocked, crashed), hide
-  the loading screen after 12s so the page can't stay covered forever.
-  Normally the loader removes itself long before this.
+  Static backdrop used on phones (and until the WebGL waves load): a retro
+  grid floor plus soft neon glows. No animation, almost free to paint.
+*/
+.arcade-backdrop {
+  background:
+    radial-gradient(60% 45% at 85% 8%, rgba(0, 243, 255, 0.16), transparent 70%),
+    radial-gradient(55% 40% at 5% 95%, rgba(255, 46, 99, 0.12), transparent 70%),
+    linear-gradient(to bottom, rgba(5, 5, 6, 0) 40%, rgba(82, 59, 120, 0.22)),
+    var(--color-obsidian-base);
+}
+.arcade-grid {
+  background-image:
+    linear-gradient(rgba(178, 152, 220, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(178, 152, 220, 0.12) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to top, #000, transparent 65%);
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 65%);
+}
+
+/* Loading screen: segmented pixel bar over the progress fill */
+.loader-segments::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 10px,
+    var(--color-obsidian-base) 10px 14px
+  );
+}
+/*
+  Failsafe: if JavaScript never runs, hide the loading screen after 12s so
+  the page can't stay covered forever. Normally it removes itself way before.
 */
 .home-loader-failsafe {
   animation: home-loader-failsafe 0s linear 12s forwards;
@@ -262,12 +453,10 @@ body {
     pointer-events: none;
   }
 }
-
 /*
-  Home loader pre-hydration creep: before JavaScript runs, the bar eases
-  toward ~30% on its own so it never looks frozen on a slow phone. The
-  loader stops this animation on hydration and continues with a spring
-  from wherever the bar visually is.
+  Pre-hydration creep: before JavaScript runs the bar eases toward ~30% on
+  its own so it never looks frozen on a slow phone. The loader cancels this
+  animation on hydration and continues from wherever the bar visually is.
 */
 .home-loader-boot {
   animation: home-loader-boot 4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -280,13 +469,26 @@ body {
     transform: scaleX(0.3);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .home-loader-boot {
+  .arcade-in,
+  .nav-drop,
+  .nav-rise,
+  .toast-in,
+  .label-swap,
+  .home-loader-boot,
+  .blink,
+  .terminal-cursor {
     animation: none;
+  }
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
-/* Focus glow for form inputs (Contact screen) */
+/* Focus glow for form inputs (Contact section) */
 input:focus,
 textarea:focus {
   box-shadow: 0 4px 15px -3px rgba(0, 243, 255, 0.3);

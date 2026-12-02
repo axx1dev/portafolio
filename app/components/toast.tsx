@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, m } from "framer-motion";
 import { MdCheckCircle, MdError } from "react-icons/md";
 
 export type ToastKind = "success" | "error";
@@ -12,12 +11,16 @@ export type ToastState = {
   message: string;
 } | null;
 
+const subscribeNothing = () => () => {};
+
 /*
-  Fixed, bottom-right toast that matches the neon look and feel.
+  Fixed toast in the arcade pixel-frame style.
   Rendered via a portal into document.body so it floats above every
-  container (avoiding clip-path / stacking-context clipping on pages).
-  - success -> electric-cyan
-  - error   -> a muted (tenue) red
+  container (avoiding clip-path / stacking-context clipping on the page).
+  - success -> electric-cyan frame
+  - error   -> arcade-red frame
+  Sits above the mobile bottom nav on phones, bottom-right on desktop.
+  Click to dismiss.
 */
 export function Toast({
   toast,
@@ -26,38 +29,40 @@ export function Toast({
   toast: ToastState;
   onDismiss: () => void;
 }) {
-  const [mounted, setMounted] = useState(false);
+  // false on the server and during hydration, true afterwards.
+  const mounted = useSyncExternalStore(
+    subscribeNothing,
+    () => true,
+    () => false
+  );
 
-  useEffect(() => setMounted(true), []);
+  if (!mounted || !toast) return null;
 
-  if (!mounted) return null;
-
-  const isSuccess = toast?.kind === "success";
+  const isSuccess = toast.kind === "success";
 
   return createPortal(
-    <div className="pointer-events-none fixed inset-x-0 bottom-6 z-[9999] flex justify-end px-6">
-      <AnimatePresence>
-        {toast && (
-          <m.div
-            key={toast.message}
-            initial={{ opacity: 0, y: 24, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            role="status"
-            aria-live="polite"
-            onClick={onDismiss}
-            className={`pointer-events-auto flex items-center gap-3 rounded-lg border px-5 py-4 backdrop-blur-md cursor-pointer max-w-sm ${
-              isSuccess
-                ? "border-electric-cyan/40 bg-electric-cyan/10 text-electric-cyan shadow-[0_0_25px_rgba(0,243,255,0.2)]"
-                : "border-error/30 bg-error/10 text-error shadow-[0_0_25px_rgba(147,0,10,0.2)]"
-            }`}
-          >
-            {isSuccess ? <MdCheckCircle size={18} /> : <MdError size={18} />}
-            <span className="font-mono-ui text-mono-ui">{toast.message}</span>
-          </m.div>
-        )}
-      </AnimatePresence>
+    <div className="pointer-events-none fixed inset-x-0 bottom-28 md:bottom-6 z-[9999] flex justify-end px-6">
+      <div
+        key={toast.message}
+        role="status"
+        aria-live="polite"
+        onClick={onDismiss}
+        style={
+          {
+            "--frame": isSuccess
+              ? "var(--color-electric-cyan)"
+              : "var(--color-arcade-red)",
+          } as CSSProperties
+        }
+        className={`toast-in pixel-frame pointer-events-auto flex items-center gap-3 px-5 py-4 backdrop-blur-md cursor-pointer max-w-sm ${
+          isSuccess
+            ? "bg-obsidian-base/90 text-electric-cyan"
+            : "bg-obsidian-base/90 text-arcade-red"
+        }`}
+      >
+        {isSuccess ? <MdCheckCircle size={18} /> : <MdError size={18} />}
+        <span className="font-mono-ui text-mono-ui">{toast.message}</span>
+      </div>
     </div>,
     document.body
   );
