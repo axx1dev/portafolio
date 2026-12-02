@@ -198,7 +198,8 @@ export default function WorkCvPage() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="font-headline-lg-mobile md:font-headline-xl text-headline-lg-mobile md:text-headline-xl text-on-surface mb-6"
         >
-          RESUME<span className="text-electric-cyan">.HARDSKILLS</span>
+          RESUME<span className="neon-cyan text-electric-cyan">.HARDSKILLS</span>
+          <span aria-hidden lang="ja" className="jp mt-2 block text-base font-medium tracking-[0.2em] text-lavender-dust md:ml-5 md:mt-0 md:inline md:text-2xl">経歴・スキル</span>
         </m.h1>
         <m.p
           initial={{ opacity: 0, y: 24 }}
@@ -223,7 +224,7 @@ export default function WorkCvPage() {
         <StaggerGroup className="grid grid-cols-1 md:grid-cols-12 gap-base">
           {/* Languages */}
           <StaggerItem className="md:col-span-6">
-            <div className="h-full bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors group relative overflow-hidden">
+            <div className="h-full hud-corners bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors group relative overflow-hidden">
               <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
                 {/* code_blocks has no exact react-icons/md match; MdCode is the closest */}
                 <MdCode className="text-electric-cyan" size={60} />
@@ -250,7 +251,7 @@ export default function WorkCvPage() {
 
           {/* Frontend */}
           <StaggerItem className="md:col-span-6">
-            <div className="h-full bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors group relative overflow-hidden">
+            <div className="h-full hud-corners bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors group relative overflow-hidden">
               <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
                 <MdTerminal className="text-electric-cyan" size={60} />
               </div>
@@ -272,7 +273,7 @@ export default function WorkCvPage() {
 
           {/* Backend */}
           <StaggerItem className="md:col-span-12">
-            <div className="h-full bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors group relative overflow-hidden">
+            <div className="h-full hud-corners bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors group relative overflow-hidden">
               <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
                 <MdDns className="text-lavender-dust" size={60} />
               </div>
@@ -294,7 +295,7 @@ export default function WorkCvPage() {
 
           {/* Styling */}
           <StaggerItem className="md:col-span-6">
-            <div className="h-full bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors">
+            <div className="h-full hud-corners bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors">
               <h3 className="font-label-caps text-label-caps text-muted-violet mb-6">
                 STYLING_ENGINE
               </h3>
@@ -313,7 +314,7 @@ export default function WorkCvPage() {
 
           {/* Build tools */}
           <StaggerItem className="md:col-span-6">
-            <div className="h-full bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors">
+            <div className="h-full hud-corners bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors">
               <h3 className="font-label-caps text-label-caps text-muted-violet mb-6">
                 BUILD_TOOLS
               </h3>
@@ -332,7 +333,7 @@ export default function WorkCvPage() {
 
           {/* Data layer */}
           <StaggerItem className="md:col-span-6">
-            <div className="h-full bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors">
+            <div className="h-full hud-corners bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors">
               <h3 className="font-label-caps text-label-caps text-muted-violet mb-6">
                 DATA_LAYER
               </h3>
@@ -351,7 +352,7 @@ export default function WorkCvPage() {
 
           {/* Databases */}
           <StaggerItem className="md:col-span-6">
-            <div className="h-full bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors">
+            <div className="h-full hud-corners bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors">
               <h3 className="font-label-caps text-label-caps text-muted-violet mb-6">
                 DATABASES
               </h3>
@@ -370,7 +371,7 @@ export default function WorkCvPage() {
 
           {/* Cloud, DevOps & Security */}
           <StaggerItem className="md:col-span-12">
-            <div className="h-full bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors group relative overflow-hidden">
+            <div className="h-full hud-corners bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors group relative overflow-hidden">
               <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
                 <MdCloud className="text-electric-cyan" size={60} />
               </div>
@@ -392,7 +393,7 @@ export default function WorkCvPage() {
 
           {/* Tools & Methodologies */}
           <StaggerItem className="md:col-span-12">
-            <div className="h-full bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors">
+            <div className="h-full hud-corners bg-surface-container-low border border-glass-edge p-8 hover:border-lavender-dust/50 transition-colors">
               <h3 className="font-label-caps text-label-caps text-muted-violet mb-6">
                 TOOLS_METHODOLOGIES
               </h3>
@@ -446,10 +447,10 @@ export default function WorkCvPage() {
                   <Icon size={14} />
                 </div>
                 <div
-                  className={`w-[calc(100%-3rem)] md:w-[calc(50%-2rem)] bg-surface-container border p-6 transition-all duration-300 ${
+                  className={`hud-corners w-[calc(100%-3rem)] md:w-[calc(50%-2rem)] bg-surface-container border p-6 transition-all duration-300 ${
                     isCyan
                       ? "border-electric-cyan/30 shadow-[0_0_20px_rgba(0,243,255,0.05)] hover:shadow-[0_0_30px_rgba(0,243,255,0.15)] hover:border-electric-cyan"
-                      : "border-muted-violet/30 shadow-[0_0_20px_rgba(178,152,220,0.05)] hover:shadow-[0_0_30px_rgba(178,152,220,0.15)] hover:border-lavender-dust"
+                      : "hud-violet border-muted-violet/30 shadow-[0_0_20px_rgba(178,152,220,0.05)] hover:shadow-[0_0_30px_rgba(178,152,220,0.15)] hover:border-lavender-dust"
                   }`}
                 >
                   <div className="flex justify-between items-start mb-4 gap-4">

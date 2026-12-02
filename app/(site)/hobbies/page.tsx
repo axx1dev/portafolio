@@ -120,7 +120,8 @@ export default function HobbiesPage() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="font-headline-lg-mobile md:font-headline-xl text-headline-lg-mobile md:text-headline-xl text-on-surface mb-6"
         >
-          HOBBIES<span className="text-electric-cyan">.LOG</span>
+          HOBBIES<span className="neon-cyan text-electric-cyan">.LOG</span>
+          <span aria-hidden lang="ja" className="jp mt-2 block text-base font-medium tracking-[0.2em] text-lavender-dust md:ml-5 md:mt-0 md:inline md:text-2xl">趣味ログ</span>
         </m.h1>
         <m.p
           initial={{ opacity: 0, y: 24 }}
@@ -158,6 +159,7 @@ export default function HobbiesPage() {
                         : "hover:border-lavender-dust/50 hover:shadow-[0_0_30px_rgba(178,152,220,0.15)]"
                     }`}
                   >
+                    <span aria-hidden className="hud-corners pointer-events-none absolute inset-0 z-10" />
                     {/* next/image resizes these remote images and serves AVIF/WebP */}
                     <Image
                       src={item.img}
@@ -247,12 +249,13 @@ export default function HobbiesPage() {
             return (
               <StaggerItem key={bike.name}>
                 <div
-                  className={`group bg-surface-container border border-glass-edge transition-all duration-500 clipped-corner flex flex-col md:flex-row h-auto md:h-[240px] overflow-hidden ${
+                  className={`group relative bg-surface-container border border-glass-edge transition-all duration-500 clipped-corner flex flex-col md:flex-row h-auto md:h-[240px] overflow-hidden ${
                     isCyan
                       ? "hover:border-electric-cyan hover:shadow-[0_0_40px_rgba(0,243,255,0.15)]"
                       : "hover:border-lavender-dust hover:shadow-[0_0_40px_rgba(178,152,220,0.15)]"
                   }`}
                 >
+                  <span aria-hidden className="hud-corners pointer-events-none absolute inset-0 z-20" />
                   <div className="w-full md:w-1/2 h-[200px] md:h-full relative overflow-hidden">
                     <Image
                       src={bike.img}

@@ -3,9 +3,10 @@ import { Footer } from "../components/footer";
 import { PageTransitionWrapper } from "../components/page-transition-wrapper";
 import { MotionProvider } from "../components/motion-provider";
 import { HomeLoader } from "../components/home-loader";
+import { SiteBackground } from "../components/site-background";
 
 /*
-  (site) layout — the shared portfolio chrome: ambient glows, scanlines,
+  (site) layout — the shared portfolio chrome: Tokyo-dev backdrop, scanlines,
   navbar, animated page transitions and footer. Wraps the main journey
   (home, hobbies, work-cv, contact).
 
@@ -20,20 +21,18 @@ import { HomeLoader } from "../components/home-loader";
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <MotionProvider>
-      {/* Ambient atmospheric glows shared across the journey */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-electric-cyan/5 blur-[150px] rounded-full" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] bg-lavender-dust/5 blur-[200px] rounded-full" />
-      </div>
+      <SiteBackground />
 
       {/* Scanline overlay */}
-      <div className="fixed inset-0 scanlines z-50 mix-blend-overlay opacity-40" />
+      <div className="fixed inset-0 scanlines z-50 mix-blend-overlay opacity-20" />
 
       <Navbar />
 
-      <PageTransitionWrapper>{children}</PageTransitionWrapper>
-
-      <Footer />
+      {/* Column that is at least one screen tall: the page grows, the footer sits at the bottom */}
+      <div className="flex min-h-svh flex-col">
+        <PageTransitionWrapper>{children}</PageTransitionWrapper>
+        <Footer />
+      </div>
 
       {/* First-load progress screen, home only. Rendered here (outside the
           page transition's z-10 stacking context) so it covers the navbar. */}

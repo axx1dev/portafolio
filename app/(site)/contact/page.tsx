@@ -81,7 +81,8 @@ export default function ContactPage() {
             </span>
           </div>
           <h1 className="font-headline-lg-mobile md:font-headline-xl text-headline-lg-mobile md:text-headline-xl text-on-surface mb-6">
-            CONTACT<span className="text-electric-cyan">_ME</span>
+            CONTACT<span className="neon-cyan text-electric-cyan">_ME</span>
+            <span aria-hidden lang="ja" className="jp mt-2 block text-base font-medium tracking-[0.2em] text-lavender-dust md:mt-3 md:text-2xl">連絡</span>
           </h1>
           <p className="font-body-lg text-body-lg text-lavender-dust max-w-2xl border-l-2 border-muted-violet pl-4 mb-12">
             Secure channel ready for transmission. Initiate handshake below to

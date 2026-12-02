@@ -14,22 +14,24 @@
   --font-mono-ui: var(--font-sora), "Sora", ui-monospace, monospace;
 
   /* Color palette */
-  --color-obsidian-base: #050506;
-  --color-background: #131315;
-  --color-surface: #131315;
-  --color-surface-dim: #131315;
-  --color-surface-bright: #39393b;
-  --color-surface-container-lowest: #0e0e10;
-  --color-surface-container-low: #1c1b1d;
-  --color-surface-container: #201f21;
-  --color-surface-container-high: #2a2a2c;
-  --color-surface-container-highest: #353437;
-  --color-surface-variant: #353437;
+  --color-obsidian-base: #080a18;
+  --color-background: #0c0e20;
+  --color-surface: #0c0e20;
+  --color-surface-dim: #0c0e20;
+  --color-surface-bright: #2e3358;
+  --color-surface-container-lowest: #0a0c1a;
+  --color-surface-container-low: #0f1226;
+  --color-surface-container: #131730;
+  --color-surface-container-high: #1b2040;
+  --color-surface-container-highest: #232a52;
+  --color-surface-variant: #232a52;
 
   --color-electric-cyan: #00f3ff;
   --color-lavender-dust: #b298dc;
   --color-muted-violet: #6d597a;
   --color-terminal-green: #39ff14;
+  --color-neon-red: #ff3b5c;
+  --color-neon-pink: #ff6ec7;
 
   --color-primary: #e3fdff;
   --color-primary-fixed: #6ff6ff;
@@ -68,7 +70,7 @@
 
   --color-outline: #849495;
   --color-outline-variant: #3a494b;
-  --color-glass-edge: rgba(178, 152, 220, 0.15);
+  --color-glass-edge: rgba(120, 140, 255, 0.22);
 
   --color-error: #ffb4ab;
   --color-on-error: #690005;
@@ -189,17 +191,58 @@ body {
   box-shadow: 0 0 40px rgba(178, 152, 220, 0.15);
 }
 
-.clipped-corner {
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-}
-.clipped-corner-bl {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-}
-.btn-clip {
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
-}
-.card-clip {
-  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+/*
+  HUD frame: thin neon border, soft glow and bright corner brackets.
+  Replaces the old cut-corner clip-paths (clip-path also clipped glows).
+  Corner brackets are 8 stacked gradients, so no pseudo-elements and no
+  `position` are needed, and it works on any box. Colour: set --hud.
+  Lives in @layer components so Tailwind utilities (hover:shadow-*, bg-*)
+  still override it.
+*/
+@layer components {
+  .hud-corners,
+  .clipped-corner,
+  .clipped-corner-bl,
+  .btn-clip,
+  .card-clip {
+    --hud: var(--color-electric-cyan);
+    --hud-c: 12px;
+    --hud-w: 2px;
+    background-image:
+      linear-gradient(var(--hud), var(--hud)),
+      linear-gradient(var(--hud), var(--hud)),
+      linear-gradient(var(--hud), var(--hud)),
+      linear-gradient(var(--hud), var(--hud)),
+      linear-gradient(var(--hud), var(--hud)),
+      linear-gradient(var(--hud), var(--hud)),
+      linear-gradient(var(--hud), var(--hud)),
+      linear-gradient(var(--hud), var(--hud));
+    background-repeat: no-repeat;
+    background-size:
+      var(--hud-c) var(--hud-w),
+      var(--hud-w) var(--hud-c),
+      var(--hud-c) var(--hud-w),
+      var(--hud-w) var(--hud-c),
+      var(--hud-c) var(--hud-w),
+      var(--hud-w) var(--hud-c),
+      var(--hud-c) var(--hud-w),
+      var(--hud-w) var(--hud-c);
+    background-position:
+      0 0,
+      0 0,
+      100% 0,
+      100% 0,
+      0 100%,
+      0 100%,
+      100% 100%,
+      100% 100%;
+    box-shadow:
+      0 0 22px color-mix(in srgb, var(--hud) 14%, transparent),
+      inset 0 0 22px color-mix(in srgb, var(--hud) 5%, transparent);
+  }
+  .hud-violet {
+    --hud: var(--color-lavender-dust);
+  }
 }
 
 /* Blinking terminal cursor */
@@ -291,4 +334,154 @@ input:focus,
 textarea:focus {
   box-shadow: 0 4px 15px -3px rgba(0, 243, 255, 0.3);
   outline: none;
+}
+
+/*
+  ============================================================
+  TOKYO-DEV LAYER: neon, kanji and city-at-night details
+  Pure CSS/SVG (no JS, no images) so it paints on the first frame.
+  ============================================================
+*/
+
+/* Japanese text: system fonts only (no web-font download on phones) */
+.jp {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+    "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.neon-cyan {
+  text-shadow:
+    0 0 18px rgba(0, 243, 255, 0.55),
+    0 0 46px rgba(0, 243, 255, 0.25);
+}
+
+/* Seigaiha (wave) pattern, used as a crisp rectangular patch */
+.seigaiha {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='%230a0d22' stroke='%234a5380' stroke-width='1'%3E%3Ccircle cx='0' cy='12' r='22'/%3E%3Ccircle cx='0' cy='12' r='16'/%3E%3Ccircle cx='0' cy='12' r='10'/%3E%3Ccircle cx='0' cy='12' r='4'/%3E%3Ccircle cx='48' cy='12' r='22'/%3E%3Ccircle cx='48' cy='12' r='16'/%3E%3Ccircle cx='48' cy='12' r='10'/%3E%3Ccircle cx='48' cy='12' r='4'/%3E%3Ccircle cx='24' cy='24' r='22'/%3E%3Ccircle cx='24' cy='24' r='16'/%3E%3Ccircle cx='24' cy='24' r='10'/%3E%3Ccircle cx='24' cy='24' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 48px 24px;
+}
+
+/* Faint dot grid (top-right corner of the mockup) */
+.dot-grid {
+  background-image: radial-gradient(
+    circle,
+    rgba(125, 140, 255, 0.35) 1px,
+    transparent 1.5px
+  );
+  background-size: 14px 14px;
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+}
+
+/* Neon sign: set --c to the glow colour */
+.neon-sign {
+  --c: var(--color-electric-cyan);
+  color: var(--c);
+  border: 2px solid var(--c);
+  background: rgba(4, 6, 20, 0.55);
+  text-shadow: 0 0 10px var(--c);
+  box-shadow:
+    0 0 16px color-mix(in srgb, var(--c) 55%, transparent),
+    inset 0 0 14px color-mix(in srgb, var(--c) 30%, transparent);
+}
+
+/* Entrance: CSS keyframes, run from the very first paint */
+.rise {
+  animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-in {
+  animation: fade-in 1.1s ease-out both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Drifting cherry-blossom petals */
+.petal {
+  animation: petal 8s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+@keyframes petal {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(10px, 16px) rotate(40deg);
+  }
+}
+
+/* Neon flicker for one sign, subtle */
+.flicker {
+  animation: flicker 5s linear infinite;
+}
+@keyframes flicker {
+  0%,
+  92%,
+  100% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 0.55;
+  }
+  95% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .fade-in,
+  .petal,
+  .flicker {
+    animation: none;
+  }
+}
+
+/* Hero art: feathered edges so the cut-out melts into the page background */
+.art-mask-top {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%);
+  mask-composite: intersect;
+}
+.art-mask-bottom {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%),
+    linear-gradient(to bottom, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%),
+    linear-gradient(to bottom, #000 90%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Status badge: rectangle with the bottom-left corner cut */
+.cut-bl {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px));
 }
