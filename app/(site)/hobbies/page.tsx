@@ -90,10 +90,10 @@ const BIKES = [
 
 function gameTagClass(accent: "cyan" | "violet" | "muted") {
   if (accent === "cyan")
-    return "text-[10px] bg-electric-cyan/10 text-electric-cyan px-2 py-1 border border-electric-cyan/20";
+    return "glass text-[10px] text-electric-cyan px-2 py-1 border border-electric-cyan/20";
   if (accent === "violet")
-    return "text-[10px] bg-lavender-dust/10 text-lavender-dust px-2 py-1 border border-lavender-dust/20";
-  return "text-[10px] bg-muted-violet/20 text-muted-violet px-2 py-1 border border-glass-edge";
+    return "glass text-[10px] text-lavender-dust px-2 py-1 border border-lavender-dust/20";
+  return "glass text-[10px] text-muted-violet px-2 py-1 border border-glass-edge";
 }
 
 export default function HobbiesPage() {
@@ -154,8 +154,8 @@ export default function HobbiesPage() {
                   <div
                     className={`group relative aspect-video bg-surface-container border border-glass-edge overflow-hidden transition-all duration-500 clipped-corner ${
                       item.accent === "cyan"
-                        ? "hover:border-electric-cyan/50 hover:shadow-[0_0_30px_rgba(0,243,255,0.15)]"
-                        : "hover:border-lavender-dust/50 hover:shadow-[0_0_30px_rgba(178,152,220,0.15)]"
+                        ? "hover:border-electric-cyan/50 hover:shadow-[0_0_30px_rgba(255,255,255,0.15)]"
+                        : "hover:border-lavender-dust/50 hover:shadow-[0_0_30px_rgba(170,170,178,0.15)]"
                     }`}
                   >
                     {/* next/image resizes these remote images and serves AVIF/WebP */}
@@ -249,8 +249,8 @@ export default function HobbiesPage() {
                 <div
                   className={`group bg-surface-container border border-glass-edge transition-all duration-500 clipped-corner flex flex-col md:flex-row h-auto md:h-[240px] overflow-hidden ${
                     isCyan
-                      ? "hover:border-electric-cyan hover:shadow-[0_0_40px_rgba(0,243,255,0.15)]"
-                      : "hover:border-lavender-dust hover:shadow-[0_0_40px_rgba(178,152,220,0.15)]"
+                      ? "hover:border-electric-cyan hover:shadow-[0_0_40px_rgba(255,255,255,0.15)]"
+                      : "hover:border-lavender-dust hover:shadow-[0_0_40px_rgba(170,170,178,0.15)]"
                   }`}
                 >
                   <div className="w-full md:w-1/2 h-[200px] md:h-full relative overflow-hidden">

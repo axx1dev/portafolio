@@ -1,8 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { m, AnimatePresence } from "framer-motion";
-import { MdArrowForward, MdAutorenew, MdCheckCircle } from "react-icons/md";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Reveal } from "../../components/motion";
 import { Toast, type ToastState } from "../../components/toast";
 
@@ -19,6 +17,19 @@ export default function ContactPage() {
   const [status, setStatus] = useState<Status>("idle");
   const [toast, setToast] = useState<ToastState>(null);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // F10 (or Ctrl/Cmd+Enter) submits the form, like the on-screen function bar.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "F10" || ((e.ctrlKey || e.metaKey) && e.key === "Enter")) {
+        e.preventDefault();
+        formRef.current?.requestSubmit();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   // All three fields must be filled before a message can be sent.
   const isComplete =
@@ -119,125 +130,114 @@ export default function ContactPage() {
         {/* Right column: form */}
         <Reveal delay={0.15} className="md:col-span-5 md:col-start-8">
           <form
+            ref={formRef}
             onSubmit={handleSubmit}
-            className="bg-surface-container border border-glass-edge p-8 md:p-10 card-clip shadow-[0_10px_40px_rgba(109,89,122,0.1)] backdrop-blur-sm relative group"
+            autoComplete="off"
+            className="bg-black border border-white/15 rounded-lg overflow-hidden font-mono text-[13px] md:text-sm text-white/90 shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_40px_rgba(255,255,255,0.06)]"
           >
-            <div className="absolute inset-0 border border-electric-cyan/0 group-hover:border-electric-cyan/20 transition-colors duration-700 card-clip pointer-events-none" />
-            <div className="space-y-8 relative z-10">
-              <div className="group/input">
-                <label
-                  className="block font-label-caps text-label-caps text-muted-violet mb-2 group-focus-within/input:text-electric-cyan transition-colors"
-                  htmlFor="identity"
-                >
-                  IDENTITY_ALIAS
+            {/* Window title bar */}
+            <div className="flex items-center gap-2 bg-[#161618] border-b border-white/10 px-4 py-2.5">
+              <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+              <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+              <span className="h-3 w-3 rounded-full bg-[#28c840]" />
+              <span className="ml-3 text-xs text-white/50 truncate">
+                guest@axel: ~/contact
+              </span>
+            </div>
+
+            <div className="p-5 md:p-6 space-y-3">
+              <p className="text-white/45">Last login: today on ttys001</p>
+              <p>
+                <span className="text-terminal-green">guest@axel</span>
+                <span className="text-white/50">:</span>
+                <span className="text-white/80">~/contact</span>
+                <span className="text-white/50">$ </span>
+                ./transmit.sh --secure
+              </p>
+              <p className="text-white/45">
+                [ <span className="text-terminal-green">OK</span> ] channel
+                established. Fill in the fields, then press F10.
+              </p>
+
+              <div className="pt-3 space-y-4">
+                <label htmlFor="identity" className="flex items-baseline gap-2">
+                  <span className="shrink-0 text-white/60">&gt; name:</span>
+                  <input
+                    id="identity"
+                    name="identity"
+                    type="text"
+                    required
+                    value={form.name}
+                    onChange={updateField("name")}
+                    disabled={status === "sending"}
+                    placeholder="your name"
+                    className="min-w-0 flex-1 bg-transparent border-0 p-0 text-white caret-white outline-none focus:ring-0 placeholder:text-white/25 disabled:opacity-50"
+                  />
                 </label>
-                <input
-                  id="identity"
-                  name="identity"
-                  type="text"
-                  required
-                  value={form.name}
-                  onChange={updateField("name")}
-                  disabled={status === "sending"}
-                  placeholder="Enter designated name"
-                  className="w-full bg-transparent border-0 border-b border-muted-violet text-on-surface font-mono-ui text-mono-ui py-2 px-0 focus:ring-0 focus:border-electric-cyan transition-colors placeholder:text-surface-bright disabled:opacity-50"
-                />
+
+                <label htmlFor="route" className="flex items-baseline gap-2">
+                  <span className="shrink-0 text-white/60">&gt; email:</span>
+                  <input
+                    id="route"
+                    name="route"
+                    type="email"
+                    required
+                    value={form.email}
+                    onChange={updateField("email")}
+                    disabled={status === "sending"}
+                    placeholder="name@domain.com"
+                    className="min-w-0 flex-1 bg-transparent border-0 p-0 text-white caret-white outline-none focus:ring-0 placeholder:text-white/25 disabled:opacity-50"
+                  />
+                </label>
+
+                <label htmlFor="payload" className="block">
+                  <span className="block text-white/60 mb-1">&gt; message:</span>
+                  <textarea
+                    id="payload"
+                    name="payload"
+                    rows={5}
+                    required
+                    value={form.message}
+                    onChange={updateField("message")}
+                    disabled={status === "sending"}
+                    placeholder="type your message here..."
+                    className="w-full resize-none bg-white/[0.03] border border-white/10 rounded p-3 text-white caret-white outline-none focus:border-white/40 focus:ring-0 placeholder:text-white/25 disabled:opacity-50"
+                  />
+                </label>
               </div>
 
-              <div className="group/input">
-                <label
-                  className="block font-label-caps text-label-caps text-muted-violet mb-2 group-focus-within/input:text-electric-cyan transition-colors"
-                  htmlFor="route"
-                >
-                  EMAIL_ADDRESS
-                </label>
-                <input
-                  id="route"
-                  name="route"
-                  type="email"
-                  required
-                  value={form.email}
-                  onChange={updateField("email")}
-                  disabled={status === "sending"}
-                  placeholder="name@domain.ext"
-                  className="w-full bg-transparent border-0 border-b border-muted-violet text-on-surface font-mono-ui text-mono-ui py-2 px-0 focus:ring-0 focus:border-electric-cyan transition-colors placeholder:text-surface-bright disabled:opacity-50"
-                />
-              </div>
+              <p className="text-white/45 pt-1">
+                <span className="text-white/50">$ </span>
+                <span className="inline-block h-4 w-2 translate-y-0.5 bg-white animate-pulse" />
+              </p>
+            </div>
 
-              <div className="group/input">
-                <label
-                  className="block font-label-caps text-label-caps text-muted-violet mb-2 group-focus-within/input:text-electric-cyan transition-colors"
-                  htmlFor="payload"
-                >
-                  TRANSMISSION_PAYLOAD
-                </label>
-                <textarea
-                  id="payload"
-                  name="payload"
-                  rows={4}
-                  required
-                  value={form.message}
-                  onChange={updateField("message")}
-                  disabled={status === "sending"}
-                  placeholder="Input data sequence here..."
-                  className="w-full bg-transparent border-0 border-b border-muted-violet text-on-surface font-mono-ui text-mono-ui py-2 px-0 focus:ring-0 focus:border-electric-cyan transition-colors resize-none placeholder:text-surface-bright disabled:opacity-50"
-                />
-              </div>
-
-              <div className="pt-4">
-                <m.button
-                  type="submit"
-                  disabled={status === "sending" || !isComplete}
-                  whileHover={
-                    status === "idle" && isComplete ? { scale: 1.02 } : undefined
-                  }
-                  whileTap={
-                    status === "idle" && isComplete ? { scale: 0.98 } : undefined
-                  }
-                  className={`w-full font-label-caps text-label-caps py-4 btn-clip transition-colors flex items-center justify-center gap-2 group/btn ${
-                    status === "sent"
-                      ? "bg-terminal-green text-obsidian-base"
-                      : "bg-electric-cyan text-obsidian-base hover:bg-primary"
-                  } ${status === "sending" ? "opacity-80 cursor-wait" : ""} ${
-                    !isComplete && status !== "sent"
-                      ? "opacity-50 cursor-not-allowed"
-                      : ""
-                  }`}
-                >
-                  <AnimatePresence mode="wait" initial={false}>
-                    <m.span
-                      key={status}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.2 }}
-                      className="flex items-center gap-2"
-                    >
-                      {status === "idle" && (
-                        <>
-                          INITIALIZE_TRANSFER
-                          <MdArrowForward
-                            size={14}
-                            className="group-hover/btn:translate-x-1 transition-transform"
-                          />
-                        </>
-                      )}
-                      {status === "sending" && (
-                        <>
-                          TRANSMITTING
-                          <MdAutorenew size={14} className="animate-spin" />
-                        </>
-                      )}
-                      {status === "sent" && (
-                        <>
-                          PACKET_DELIVERED
-                          <MdCheckCircle size={14} />
-                        </>
-                      )}
-                    </m.span>
-                  </AnimatePresence>
-                </m.button>
-              </div>
+            {/* htop-style function bar */}
+            <div className="flex items-stretch border-t border-white/10 text-xs">
+              <button
+                type="submit"
+                disabled={status === "sending" || !isComplete}
+                className={`flex-1 flex items-center gap-2 px-4 py-2.5 text-left font-bold transition-colors ${
+                  status === "sent"
+                    ? "bg-terminal-green text-black"
+                    : "bg-white text-black hover:bg-white/85"
+                } ${
+                  !isComplete && status !== "sent"
+                    ? "opacity-40 cursor-not-allowed"
+                    : ""
+                } ${status === "sending" ? "cursor-wait" : ""}`}
+              >
+                <span>F10</span>
+                <span className="bg-black text-white px-2 py-0.5">
+                  {status === "idle" && "TRANSMIT"}
+                  {status === "sending" && "TRANSMITTING..."}
+                  {status === "sent" && "PACKET_DELIVERED"}
+                </span>
+              </button>
+              <span className="hidden sm:flex items-center gap-2 px-4 text-white/50">
+                <span className="text-white">F1</span>
+                <span className="bg-white/10 px-2 py-0.5">HELP</span>
+              </span>
             </div>
           </form>
         </Reveal>

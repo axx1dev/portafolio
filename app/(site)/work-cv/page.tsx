@@ -237,7 +237,7 @@ export default function WorkCvPage() {
                     key={lang}
                     className={
                       lang === "TypeScript"
-                        ? "px-4 py-2 border border-glass-edge text-electric-cyan font-mono-ui text-mono-ui bg-electric-cyan/5 shadow-[0_0_10px_rgba(0,243,255,0.1)]"
+                        ? "px-4 py-2 border border-glass-edge glass text-electric-cyan font-mono-ui text-mono-ui shadow-[0_0_10px_rgba(255,255,255,0.1)]"
                         : "px-4 py-2 border border-glass-edge text-on-surface font-mono-ui text-mono-ui bg-obsidian-base/50"
                     }
                   >
@@ -381,7 +381,7 @@ export default function WorkCvPage() {
                 {CLOUD_DEVOPS.map((c) => (
                   <span
                     key={c}
-                    className="px-4 py-2 border border-glass-edge text-electric-cyan font-mono-ui text-mono-ui bg-electric-cyan/5 max-w-full break-words"
+                    className="px-4 py-2 border border-glass-edge glass text-electric-cyan font-mono-ui text-mono-ui max-w-full break-words"
                   >
                     {c}
                   </span>
@@ -439,8 +439,8 @@ export default function WorkCvPage() {
                       : "md:translate-x-1/2"
                   } ${
                     isCyan
-                      ? "border-electric-cyan text-electric-cyan shadow-[0_0_15px_rgba(0,243,255,0.3)]"
-                      : "border-lavender-dust text-lavender-dust shadow-[0_0_15px_rgba(178,152,220,0.2)]"
+                      ? "border-electric-cyan text-electric-cyan shadow-[0_0_15px_rgba(255,255,255,0.3)]"
+                      : "border-lavender-dust text-lavender-dust shadow-[0_0_15px_rgba(170,170,178,0.2)]"
                   }`}
                 >
                   <Icon size={14} />
@@ -448,8 +448,8 @@ export default function WorkCvPage() {
                 <div
                   className={`w-[calc(100%-3rem)] md:w-[calc(50%-2rem)] bg-surface-container border p-6 transition-all duration-300 ${
                     isCyan
-                      ? "border-electric-cyan/30 shadow-[0_0_20px_rgba(0,243,255,0.05)] hover:shadow-[0_0_30px_rgba(0,243,255,0.15)] hover:border-electric-cyan"
-                      : "border-muted-violet/30 shadow-[0_0_20px_rgba(178,152,220,0.05)] hover:shadow-[0_0_30px_rgba(178,152,220,0.15)] hover:border-lavender-dust"
+                      ? "border-electric-cyan/30 shadow-[0_0_20px_rgba(255,255,255,0.05)] hover:shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:border-electric-cyan"
+                      : "border-muted-violet/30 shadow-[0_0_20px_rgba(170,170,178,0.05)] hover:shadow-[0_0_30px_rgba(170,170,178,0.15)] hover:border-lavender-dust"
                   }`}
                 >
                   <div className="flex justify-between items-start mb-4 gap-4">
@@ -465,7 +465,7 @@ export default function WorkCvPage() {
                         {item.location}
                       </p>
                     </div>
-                    <span className="px-2 py-1 border border-glass-edge text-lavender-dust font-label-caps text-label-caps bg-lavender-dust/5 whitespace-nowrap">
+                    <span className="px-2 py-1 border border-glass-edge glass text-lavender-dust font-label-caps text-label-caps whitespace-nowrap">
                       {item.period}
                     </span>
                   </div>

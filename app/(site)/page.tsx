@@ -18,10 +18,10 @@ export default function HomePage() {
         <div className="md:col-span-12 space-y-8 z-10 relative">
           <m.div
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: .8, y: 0 }}
             viewport={inView}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 border border-glass-edge bg-surface-container/50 px-4 py-2 clipped-corner-bl backdrop-blur-sm"
+            className="inline-flex items-center gap-2 border border-glass-edge glass px-4 py-2 clipped-corner-bl"
           >
             <MdTerminal className="text-electric-cyan" size={16} />
             <span className="font-label-caps text-label-caps text-lavender-dust">
@@ -79,7 +79,7 @@ export default function HomePage() {
             </Link>
             <Link
               href="/hobbies"
-              className="border border-lavender-dust text-lavender-dust font-label-caps text-label-caps px-8 py-4 clipped-corner hover:border-electric-cyan hover:text-electric-cyan transition-all flex items-center gap-2 hover:bg-electric-cyan/5"
+              className="glass border border-lavender-dust text-lavender-dust font-label-caps text-label-caps px-8 py-4 clipped-corner hover:border-electric-cyan hover:text-electric-cyan transition-all flex items-center gap-2 hover:bg-electric-cyan/5"
             >
               {/* deployed_code has no exact react-icons/md match; MdViewInAr (3D box) is the closest */}
               <MdViewInAr size={18} />

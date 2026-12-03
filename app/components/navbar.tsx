@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { m } from "framer-motion";
 import type { IconType } from "react-icons";
@@ -48,7 +47,6 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Contact", href: "/contact", icon: MdMessage },
 ];
 
-const LOGO_URL = "/logo.png";
 
 function isActive(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";
@@ -65,16 +63,14 @@ export function Navbar() {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="hidden md:flex bg-obsidian-base/80 backdrop-blur-md fixed top-0 inset-x-0 border-b border-glass-edge shadow-[0_0_20px_rgba(0,243,255,0.1)] justify-between items-center px-margin-desktop py-4 z-50"
+        className="hidden md:flex bg-obsidian-base/80 backdrop-blur-md fixed top-0 inset-x-0 border-b border-glass-edge shadow-[0_0_20px_rgba(255,255,255,0.1)] justify-between items-center px-margin-desktop py-4 z-50"
       >
-        <Link href="/" className="flex items-center h-10 w-10 shrink-0">
-          <Image
-            src={LOGO_URL}
-            alt="SYSTEM_ARCHITECT operator logo"
-            width={40}
-            height={40}
-            className="object-contain"
-          />
+        <Link
+          href="/"
+          aria-label="AL, inicio"
+          className="logo-al h-10 w-10 text-sm"
+        >
+          AL
         </Link>
 
         <div className="flex items-center gap-8">
@@ -114,7 +110,7 @@ export function Navbar() {
       </m.nav>
 
       {/* BottomNavBar — Mobile (CSS entrance, visible without waiting for JS) */}
-      <nav className="nav-rise md:hidden bg-surface-container/90 backdrop-blur-xl fixed bottom-8 left-1/2 -translate-x-1/2 rounded-full px-6 py-3 w-max border border-glass-edge shadow-[0_0_40px_rgba(178,152,220,0.15)] z-50 flex items-center gap-3">
+      <nav className="nav-rise md:hidden bg-surface-container/90 backdrop-blur-xl fixed bottom-8 left-1/2 -translate-x-1/2 rounded-full px-6 py-3 w-max border border-glass-edge shadow-[0_0_40px_rgba(170,170,178,0.15)] z-50 flex items-center gap-3">
         {NAV_ITEMS.map((item) => {
           const active = isActive(pathname, item.href);
           const Icon = item.icon;

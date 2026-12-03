@@ -49,7 +49,7 @@ export function Toast({
             onClick={onDismiss}
             className={`pointer-events-auto flex items-center gap-3 rounded-lg border px-5 py-4 backdrop-blur-md cursor-pointer max-w-sm ${
               isSuccess
-                ? "border-electric-cyan/40 bg-electric-cyan/10 text-electric-cyan shadow-[0_0_25px_rgba(0,243,255,0.2)]"
+                ? "border-electric-cyan/40 bg-electric-cyan/10 text-electric-cyan shadow-[0_0_25px_rgba(255,255,255,0.2)]"
                 : "border-error/30 bg-error/10 text-error shadow-[0_0_25px_rgba(147,0,10,0.2)]"
             }`}
           >

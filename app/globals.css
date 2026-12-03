@@ -15,60 +15,60 @@
 
   /* Color palette */
   --color-obsidian-base: #050506;
-  --color-background: #131315;
-  --color-surface: #131315;
-  --color-surface-dim: #131315;
-  --color-surface-bright: #39393b;
-  --color-surface-container-lowest: #0e0e10;
-  --color-surface-container-low: #1c1b1d;
-  --color-surface-container: #201f21;
-  --color-surface-container-high: #2a2a2c;
-  --color-surface-container-highest: #353437;
-  --color-surface-variant: #353437;
+  --color-background: #0b0b0d;
+  --color-surface: #0b0b0d;
+  --color-surface-dim: #0b0b0d;
+  --color-surface-bright: #38383b;
+  --color-surface-container-lowest: #09090a;
+  --color-surface-container-low: #161618;
+  --color-surface-container: #1b1b1d;
+  --color-surface-container-high: #252527;
+  --color-surface-container-highest: #303033;
+  --color-surface-variant: #303033;
 
-  --color-electric-cyan: #00f3ff;
-  --color-lavender-dust: #b298dc;
-  --color-muted-violet: #6d597a;
+  --color-electric-cyan: #e8e8ec;
+  --color-lavender-dust: #a8a8b0;
+  --color-muted-violet: #6e6e76;
   --color-terminal-green: #39ff14;
 
-  --color-primary: #e3fdff;
-  --color-primary-fixed: #6ff6ff;
-  --color-primary-fixed-dim: #00dce6;
-  --color-primary-container: #00f3ff;
-  --color-on-primary: #00373a;
-  --color-on-primary-container: #006b71;
-  --color-on-primary-fixed: #002022;
-  --color-on-primary-fixed-variant: #004f53;
+  --color-primary: #ffffff;
+  --color-primary-fixed: #f0f0f3;
+  --color-primary-fixed-dim: #d4d4da;
+  --color-primary-container: #e8e8ec;
+  --color-on-primary: #1a1a1d;
+  --color-on-primary-container: #4a4a50;
+  --color-on-primary-fixed: #111113;
+  --color-on-primary-fixed-variant: #3a3a40;
 
-  --color-secondary: #d5baff;
-  --color-secondary-fixed: #ecdcff;
-  --color-secondary-fixed-dim: #d5baff;
-  --color-secondary-container: #523b78;
-  --color-on-secondary: #3a245f;
-  --color-on-secondary-container: #c4a9ee;
-  --color-on-secondary-fixed: #250c49;
-  --color-on-secondary-fixed-variant: #523b78;
+  --color-secondary: #d0d0d6;
+  --color-secondary-fixed: #e6e6ea;
+  --color-secondary-fixed-dim: #d0d0d6;
+  --color-secondary-container: #46464c;
+  --color-on-secondary: #2a2a2e;
+  --color-on-secondary-container: #c0c0c6;
+  --color-on-secondary-fixed: #18181a;
+  --color-on-secondary-fixed-variant: #46464c;
 
-  --color-tertiary: #fff5fe;
-  --color-tertiary-fixed: #f3daff;
-  --color-tertiary-fixed-dim: #d6bee4;
-  --color-tertiary-container: #ecd3fa;
-  --color-on-tertiary: #3b2947;
-  --color-on-tertiary-container: #6d597a;
-  --color-on-tertiary-fixed: #251431;
-  --color-on-tertiary-fixed-variant: #523f5f;
+  --color-tertiary: #fafafa;
+  --color-tertiary-fixed: #ececef;
+  --color-tertiary-fixed-dim: #cfcfd4;
+  --color-tertiary-container: #e2e2e6;
+  --color-on-tertiary: #2e2e32;
+  --color-on-tertiary-container: #6e6e76;
+  --color-on-tertiary-fixed: #1a1a1d;
+  --color-on-tertiary-fixed-variant: #48484e;
 
-  --color-on-background: #e5e1e4;
-  --color-on-surface: #e5e1e4;
-  --color-on-surface-variant: #b9cacb;
+  --color-on-background: #e6e6e8;
+  --color-on-surface: #e6e6e8;
+  --color-on-surface-variant: #c0c0c6;
   --color-inverse-surface: #e5e1e4;
   --color-inverse-on-surface: #313032;
-  --color-inverse-primary: #00696f;
-  --color-surface-tint: #00dce6;
+  --color-inverse-primary: #55555b;
+  --color-surface-tint: #d4d4da;
 
-  --color-outline: #849495;
-  --color-outline-variant: #3a494b;
-  --color-glass-edge: rgba(178, 152, 220, 0.15);
+  --color-outline: #8a8a90;
+  --color-outline-variant: #424246;
+  --color-glass-edge: rgba(170, 170, 178, 0.15);
 
   --color-error: #ffb4ab;
   --color-on-error: #690005;
@@ -180,13 +180,13 @@ body {
 }
 
 .glow-cyan {
-  box-shadow: 0 0 20px rgba(0, 243, 255, 0.15);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
 }
 .glow-cyan-hover:hover {
-  box-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
 }
 .glow-purple {
-  box-shadow: 0 0 40px rgba(178, 152, 220, 0.15);
+  box-shadow: 0 0 40px rgba(170, 170, 178, 0.15);
 }
 
 .clipped-corner {
@@ -289,6 +289,42 @@ body {
 /* Focus glow for form inputs (Contact screen) */
 input:focus,
 textarea:focus {
-  box-shadow: 0 4px 15px -3px rgba(0, 243, 255, 0.3);
+  box-shadow: 0 4px 15px -3px rgba(255, 255, 255, 0.3);
   outline: none;
+}
+
+/* "AL" monogram: circle with a soft white glow */
+.logo-al {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 0 10px rgba(255, 255, 255, 0.45),
+    0 0 24px rgba(255, 255, 255, 0.2),
+    inset 0 0 10px rgba(255, 255, 255, 0.2);
+  transition: box-shadow 0.3s ease;
+}
+.logo-al:hover {
+  box-shadow:
+    0 0 14px rgba(255, 255, 255, 0.7),
+    0 0 34px rgba(255, 255, 255, 0.35),
+    inset 0 0 12px rgba(255, 255, 255, 0.3);
+}
+/* iOS-style frosted glass for translucent buttons, chips and panels */
+@layer components {
+  .glass {
+    background-color: rgba(255, 255, 255, 0.07);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
 }

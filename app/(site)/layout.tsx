@@ -3,6 +3,7 @@ import { Footer } from "../components/footer";
 import { PageTransitionWrapper } from "../components/page-transition-wrapper";
 import { MotionProvider } from "../components/motion-provider";
 import { HomeLoader } from "../components/home-loader";
+import MicroSlats from "../components/micro-slats";
 
 /*
   (site) layout — the shared portfolio chrome: ambient glows, scanlines,
@@ -20,10 +21,16 @@ import { HomeLoader } from "../components/home-loader";
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <MotionProvider>
-      {/* Ambient atmospheric glows shared across the journey */}
+      {/* Monochrome Micro Slats WebGL background shared across the journey */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-electric-cyan/5 blur-[150px] rounded-full" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] bg-lavender-dust/5 blur-[200px] rounded-full" />
+        <MicroSlats
+          color="#8c8c94"
+          glintColor="#ffffff"
+          backgroundColor="#050506"
+          interactive
+        />
+        {/* Dark veil so text stays readable over the slats */}
+        <div className="absolute inset-0 bg-gradient-to-b from-obsidian-base/50 via-obsidian-base/25 to-obsidian-base/60" />
       </div>
 
       {/* Scanline overlay */}
